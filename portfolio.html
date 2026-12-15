@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<!-- The doctype tells the browser this is a modern HTML5 page -->
+<html lang="en">
+<head>
+  <!-- ===== HEAD: information about the page (not shown on screen) ===== -->
+  <meta charset="UTF-8">
+  <!-- viewport makes the page scale properly on phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lankesh Gowda H M – Portfolio</title>
+  <meta name="description" content="Portfolio of Lankesh Gowda H M, CSE (Data Science) student at SJBIT.">
+
+  <!-- Google Fonts: Bricolage Grotesque for headings, Newsreader for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== CSS VARIABLES: change colours/fonts here and the whole site updates ===== */
+    :root {
+      --paper: #EEF1EC;       /* page background */
+      --card: #F8FAF6;        /* card background */
+      --ink: #18262E;         /* main text */
+      --muted: #55646B;       /* secondary text */
+      --line: #C9D1CA;       /* thin borders */
+      --accent: #2438D6;      /* blue used for buttons and links */
+      --accent-soft: #DDE1FA; /* light blue tint */
+      --head: "Bricolage Grotesque", "Segoe UI", Arial, sans-serif;
+      --body: "Newsreader", Georgia, serif;
+    }
+
+    /* Reset: remove default browser spacing so we control everything */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }   /* smooth scrolling when nav links are clicked */
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 1.15rem;
+      line-height: 1.65;
+    }
+    a { color: var(--accent); }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; } /* keyboard users see where they are */
+
+    /* .wrap keeps content centred with a maximum width */
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* ===== HEADER / NAVIGATION ===== */
+    header {
+      position: sticky; top: 0; z-index: 10;   /* stays at the top while scrolling */
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+    header .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem; padding-top: .9rem; padding-bottom: .9rem; }
+    .logo { font-family: var(--head); font-weight: 800; font-size: 1.2rem; text-decoration: none; color: var(--ink); }
+    nav ul { list-style: none; display: flex; gap: 1.4rem; flex-wrap: wrap; }
+    nav a { font-family: var(--head); font-weight: 500; font-size: 1rem; color: var(--ink); text-decoration: none; border-bottom: 2px solid transparent; }
+    nav a:hover { border-bottom-color: var(--accent); }
+
+    /* ===== HERO (first section) ===== */
+    .hero { padding: 5.5rem 0 4.5rem; display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: center; }
+    .status {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-family: var(--head); font-weight: 500; font-size: .95rem;
+      background: var(--accent-soft); padding: .35rem .9rem; border-radius: 999px; margin-bottom: 1.4rem;
+    }
+    .status::before { content: ""; width: .6rem; height: .6rem; background: #1B8F4C; border-radius: 50%; } /* green "active" dot */
+    .hero h1 {
+      font-family: var(--head); font-weight: 800;
+      font-size: clamp(2.6rem, 8vw, 5.6rem);  /* clamp = scales with screen width between min and max */
+      line-height: 1; letter-spacing: -.03em;
+    }
+    .hero p { max-width: 34rem; margin-top: 1.6rem; font-size: 1.3rem; color: var(--muted); }
+    .btns { margin-top: 2rem; display: flex; gap: .8rem; flex-wrap: wrap; }
+    .btn {
+      font-family: var(--head); font-weight: 700; font-size: 1rem;
+      display: inline-block; padding: .75rem 1.4rem; border-radius: 4px;
+      text-decoration: none; border: 2px solid var(--accent); cursor: pointer;
+    }
+    .btn.primary { background: var(--accent); color: #fff; }
+    .btn.primary:hover { background: #1a2aa8; border-color: #1a2aa8; }
+    .btn.ghost { color: var(--accent); background: transparent; }
+    .btn.ghost:hover { background: var(--accent-soft); }
+
+    /* Photo box (replace with your own image, see notes in the HTML) */
+    .photo {
+      width: 240px; height: 300px; background: var(--accent-soft);
+      border: 2px solid var(--ink); box-shadow: 10px 10px 0 var(--ink);  /* offset "hard" shadow gives a bold look */
+      display: grid; place-items: center; text-align: center; padding: 0;
+      font-family: var(--head); color: var(--muted); font-size: .95rem; overflow: hidden;
+    }
+    .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; }
+
+    /* ===== GENERIC SECTION STYLES ===== */
+    section { padding: 4.5rem 0; border-top: 1px solid var(--line); }
+    h2 { font-family: var(--head); font-weight: 700; font-size: 2.2rem; letter-spacing: -.02em; margin-bottom: 1.8rem; }
+    h3 { font-family: var(--head); font-weight: 700; font-size: 1.3rem; }
+    .about p { max-width: 40rem; }
+    .about p + p { margin-top: 1rem; }
+
+    /* ===== TIMELINE (Experience and Education) ===== */
+    .timeline { list-style: none; border-left: 2px solid var(--ink); margin-left: .5rem; }
+    .timeline li { position: relative; padding: 0 0 2.2rem 2rem; }
+    .timeline li:last-child { padding-bottom: 0; }
+    .timeline li::before {            /* the round dot on the vertical line */
+      content: ""; position: absolute; left: -.6rem; top: .45rem;
+      width: 1rem; height: 1rem; background: var(--accent); border: 2px solid var(--paper); border-radius: 50%;
+      box-shadow: 0 0 0 2px var(--ink);
+    }
+    .when { font-family: var(--head); font-weight: 500; font-size: .95rem; color: var(--accent); }
+    .org { font-family: var(--head); font-weight: 500; color: var(--muted); font-size: 1.05rem; }
+    .timeline p { max-width: 38rem; margin-top: .4rem; font-size: 1.05rem; color: var(--muted); line-height: 1.5; }
+
+    /* ===== SKILLS ===== */
+    .skill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.2rem; }
+    .skill { background: var(--card); border: 2px solid var(--ink); padding: 1.3rem; }
+    .skill h3 { margin-bottom: .3rem; }
+    .skill span { font-family: var(--head); font-size: .9rem; color: var(--accent); font-weight: 500; }
+    .skill p { margin-top: .5rem; font-size: 1rem; color: var(--muted); line-height: 1.45; }
+
+    /* ===== CONTACT FORM ===== */
+    form { max-width: 34rem; display: grid; gap: 1.1rem; }
+    label { font-family: var(--head); font-weight: 500; font-size: 1rem; display: grid; gap: .3rem; }
+    input, textarea { font: inherit; padding: .7rem .8rem; background: #fff; border: 2px solid var(--ink); border-radius: 4px; color: var(--ink); }
+    textarea { min-height: 140px; resize: vertical; }
+    #formMsg { font-family: var(--head); font-weight: 500; min-height: 1.5rem; }
+    #formMsg.error { color: #B3261E; }
+    #formMsg.ok { color: #1B6B3A; }
+    .links { margin-top: 2rem; display: flex; gap: 1.5rem; flex-wrap: wrap; font-family: var(--head); font-weight: 500; }
+
+    footer { border-top: 1px solid var(--line); padding: 2rem 0; color: var(--muted); font-size: 1rem; }
+
+    /* ===== RESPONSIVE: on screens narrower than 700px, stack the hero and shrink the photo ===== */
+    @media (max-width: 700px) {
+      .hero { grid-template-columns: 1fr; padding: 3rem 0; }
+      .photo { width: 180px; height: 225px; order: -1; }   /* order:-1 puts the photo above the text */
+    }
+    /* Respect users who turn off animations in their device settings */
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+
+<body>
+  <!-- ===== HEADER: logo + navigation. href="#about" jumps to the element with id="about" ===== -->
+  <header>
+    <div class="wrap">
+      <a class="logo" href="#top">Lankesh Gowda H M</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===== HERO: name, current role and call-to-action buttons ===== -->
+    <div class="wrap hero">
+      <div>
+        <div class="status">Working at Sadhana Smart Solutions</div>
+        <h1>Lankesh Gowda H M</h1>
+        <p>Work Admin and 5th semester CSE (Data Science) student at SJBIT, building a foundation in programming and cyber security.</p>
+        <div class="btns">
+          <a class="btn primary" href="#experience">View experience</a>
+          <a class="btn ghost" href="#contact">Contact me</a>
+        </div>
+      </div>
+      <div class="photo" role="img" aria-label="Portrait of Lankesh Gowda H M">
+        <img src="photo.jpg.png" alt="Lankesh Gowda H M" loading="eager">
+      </div>
+    </div>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about">
+      <div class="wrap about">
+        <h2>About me</h2>
+        <p>I'm Lankesh Gowda H M, currently in my 5th semester of Computer Science and Engineering (Data Science) at SJBIT. I started with a diploma in Computer Science at PVP College, which gave me a practical base before moving into engineering.</p>
+        <p>Alongside my studies I work as a Work Admin at Sadhana Smart Solutions, and I completed a one-year internship at Scontinent Technologies. I enjoy learning how software and systems work, and I'm especially interested in cyber security.</p>
+      </div>
+    </section>
+
+    <!-- ===== EXPERIENCE: an ordered timeline using <ol> (list of steps in order) ===== -->
+    <section id="experience">
+      <div class="wrap">
+        <h2>Experience</h2>
+        <ol class="timeline">
+          <li>
+            <span class="when">Present</span>
+            <h3>Work Admin</h3>
+            <div class="org">Sadhana Smart Solutions</div>
+            <p>Handling day-to-day administrative and operational work. (Add 2–3 of your actual responsibilities here.)</p>
+          </li>
+          <li>
+            <span class="when">1 year</span>
+            <h3>Intern</h3>
+            <div class="org">Scontinent Technologies</div>
+            <p>Completed a one-year internship gaining hands-on experience in a professional technology environment. (Add what you worked on or learned.)</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== EDUCATION ===== -->
+    <section id="education">
+      <div class="wrap">
+        <h2>Education</h2>
+        <ol class="timeline">
+          <li>
+            <span class="when">Currently studying – 5th semester</span>
+            <h3>B.E. in Computer Science and Engineering (Data Science)</h3>
+            <div class="org">SJB Institute of Technology (SJBIT)</div>
+          </li>
+          <li>
+            <span class="when">Completed</span>
+            <h3>Diploma in Computer Science</h3>
+            <div class="org">PVP College</div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== SKILLS: CSS Grid auto-fits as many cards per row as the screen allows ===== -->
+    <section id="skills">
+      <div class="wrap">
+        <h2>Skills</h2>
+        <div class="skill-grid">
+          <div class="skill"><h3>Python</h3><span>Basics</span><p>Core syntax, loops, functions and simple programs.</p></div>
+          <div class="skill"><h3>C</h3><span>Basics</span><p>Fundamentals of programming logic, arrays and functions.</p></div>
+          <div class="skill"><h3>HTML</h3><span>Basics</span><p>Structuring web pages with semantic markup.</p></div>
+          <div class="skill"><h3>Cyber security</h3><span>Basics</span><p>Core concepts of securing systems, data and networks.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT: form is checked by JavaScript at the bottom of the page ===== -->
+    <section id="contact">
+      <div class="wrap">
+        <h2>Contact</h2>
+        <form id="contactForm" novalidate>
+          <label>Name
+            <input type="text" id="name" name="name" autocomplete="name" required>
+          </label>
+          <label>Email
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </label>
+          <label>Message
+            <textarea id="message" name="message" required></textarea>
+          </label>
+          <button class="btn primary" type="submit">Send message</button>
+          <!-- aria-live makes screen readers announce the message when it changes -->
+          <p id="formMsg" role="status" aria-live="polite"></p>
+        </form>
+        <div class="links">
+          <!-- mailto: opens the visitor's email app. Replace the GitHub and LinkedIn links with your own -->
+          <a href="mailto:lankeshg80@gmail.com">lankeshg80@gmail.com</a>
+          <a href="https://github.com/yourusername">GitHub</a>
+          <a href="https://linkedin.com/in/yourusername">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">&copy; <span id="year"></span> Lankesh Gowda H M</div>
+  </footer>
+
+  <script>
+    // 1. Put the current year in the footer so it never goes out of date
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // 2. Contact form validation
+    const form = document.getElementById("contactForm");
+    const msg  = document.getElementById("formMsg");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();                       // stop the page from reloading
+      const name  = form.name.value.trim();     // trim() removes extra spaces
+      const email = form.email.value.trim();
+      const text  = form.message.value.trim();
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email); // simple email pattern check
+
+      msg.className = "";
+      if (!name || !email || !text) {
+        msg.textContent = "Fill in your name, email and message.";
+        msg.className = "error";
+      } else if (!emailOk) {
+        msg.textContent = "Enter a valid email address, like name@example.com.";
+        msg.className = "error";
+      } else {
+        msg.textContent = "Thanks, " + name + ". Your message is ready to send.";
+        msg.className = "ok";
+        form.reset();                           // clear the form
+      }
+    });
+  </script>
+</body>
+</html>
