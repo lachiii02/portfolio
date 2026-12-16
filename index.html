@@ -197,7 +197,7 @@
             <span class="when">1 year</span>
             <h3>Intern</h3>
             <div class="org">Scontinent Technologies</div>
-            <p>Completed a one-year internship gaining hands-on experience in a professional technology environment. (Learned the basics of linux uasge and the basic fundamentals of cyber security.)</p>
+            <p>Completed a one-year internship gaining hands-on experience in a professional technology environment. (Learned the basics of Linux usage and the basic fundamentals of cyber security.)</p>
           </li>
         </ol>
       </div>
@@ -271,9 +271,13 @@
     // 1. Put the current year in the footer so it never goes out of date
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // 2. Contact form validation
+    // 2. Contact form: validate, then email the message to you using Web3Forms
+    // Paste your Web3Forms access key between the quotes (free at web3forms.com)
+    const ACCESS_KEY = "94632168-41aa-450c-8ab7-d0d41d137329";
+
     const form = document.getElementById("contactForm");
     const msg  = document.getElementById("formMsg");
+    const sendButton = form.querySelector("button");
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();                       // stop the page from reloading
@@ -286,14 +290,49 @@
       if (!name || !email || !text) {
         msg.textContent = "Fill in your name, email and message.";
         msg.className = "error";
-      } else if (!emailOk) {
+        return;
+      }
+      if (!emailOk) {
         msg.textContent = "Enter a valid email address, like name@example.com.";
         msg.className = "error";
-      } else {
-        msg.textContent = "Thanks, " + name + ". Your message is ready to send.";
-        msg.className = "ok";
-        form.reset();                           // clear the form
+        return;
       }
+
+      // Show progress and stop double clicks while the message is sending
+      msg.textContent = "Sending...";
+      sendButton.disabled = true;
+
+      // fetch() sends the details to Web3Forms, which forwards them to your inbox
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          access_key: ACCESS_KEY,
+          subject: "New portfolio message from " + name,
+          name: name,
+          email: email,
+          message: text
+        })
+      })
+        .then(function (response) { return response.json(); })
+        .then(function (data) {
+          if (data.success) {
+            msg.textContent = "Thanks, " + name + ". Your message was sent.";
+            msg.className = "ok";
+            form.reset();                       // clear the form
+          } else {
+            msg.textContent = "Sorry, the message could not be sent. Please try again.";
+            msg.className = "error";
+          }
+        })
+        .catch(function () {
+          // Runs when there is no internet or the request fails
+          msg.textContent = "Something went wrong. Check your connection and try again.";
+          msg.className = "error";
+        })
+        .then(function () {
+          sendButton.disabled = false;          // allow sending again
+        });
     });
   </script>
 </body>
